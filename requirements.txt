@@ -1,0 +1,11 @@
+numpy
+scipy
+scikit-image
+SimpleITK
+PyQt5
+pyvista
+pyvistaqt
+pandas
+matplotlib
+# yalnızca karsilastirma.py --yontem ts için:
+# TotalSegmentator==2.18.0
