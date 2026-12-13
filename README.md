@@ -17,8 +17,8 @@ open dataset.
 | `dogrulama.py` | Batch validation of the classical pipeline against reference masks. |
 | `karsilastirma.py` | Comparison methods: threshold only, threshold + largest component, TotalSegmentator. |
 | `kemik_analiz.py` | Error broken down by bone (sacrum, hip bones, lumbar spine). |
-| `analiz/` | Statistical analysis and figure scripts. |
-| `sonuclar/` | Per-case results (CSV) reported in the paper. |
+| `sakrum_kontrol.py` | Why bone is missed: share of bone below the threshold and how much of it the filling step recovers. |
+| `analiz/` | Per-case results (CSV) reported in the paper, and the scripts that produce the statistics and figures from them. |
 
 The interface and the script messages are in Turkish.
 
@@ -41,10 +41,24 @@ TotalSegmentator is needed only for the comparison script.
 2. Run (the first 20 cases were used for tuning; the remaining 83 are the test set):
 
 ```
-python dogrulama.py     --klasor <data folder> --atla 20 --cikti test_otomatik.csv
+python dogrulama.py     --klasor <data folder> --atla 20 --cikti test_sonuc.csv
 python karsilastirma.py --klasor <data folder> --atla 20 --yontem esik,esik_buyuk --cikti karsi_esik.csv
 python karsilastirma.py --klasor <data folder> --atla 20 --yontem ts --cikti karsi_ts.csv
 python kemik_analiz.py  --klasor <data folder> --atla 20 --cikti kemik_test.csv
+python sakrum_kontrol.py --klasor <data folder> --atla 20 --cikti sakrum_kontrol.csv
+```
+
+`sakrum_kontrol.py` uses the masks saved by `kemik_analiz.py`, so run it last.
+
+3. Statistics and figures. The per-case CSV files used in the paper are already in `analiz/`:
+
+```
+cd analiz
+python 1_dogruluk_ve_sekiller.py    # accuracy, volume agreement, Figures 2 and 3
+python 2_karsilastirma_sekli.py     # Figure 4
+python 3_guven_araliklari.py        # confidence intervals, effect sizes, Holm adjustment
+python 4_kemige_gore.py             # analysis by bone
+python 5_sakrum.py                  # sacrum analysis
 ```
 
 Results in the paper were produced with program version 4.0 and
