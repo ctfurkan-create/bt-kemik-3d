@@ -9,6 +9,24 @@ open dataset.
 > or for clinical decisions. Every model must be checked visually against the
 > CT before use.
 
+## Associated paper
+
+Akbaş F. Classical image processing versus deep learning for pelvic bone
+segmentation from computed tomography before 3D printing: a comparative
+validation study on an open dataset. Manuscript submitted for publication, 2026.
+
+The paper compares this program with two simple threshold methods and
+TotalSegmentator on 83 test scans of the CTPelvic1K CLINIC subset. All numbers
+in the paper can be reproduced with the scripts and per-case results in this
+repository.
+
+## How to cite
+
+If you use this software, please cite the paper above and the archived
+version of the software:
+
+Akbaş F. bt-kemik-3d, version 4.0 [software]. Zenodo, 2026. DOI: to be added.
+
 ## What is in this repository
 
 | File | Purpose |
