@@ -1,6 +1,6 @@
 # bt-kemik-3d
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25178035.svg)](https://doi.org/10.5281/zenodo.25178035)
+[![DOI](https://zenodo.org/badge/github/1495329281.svg)](https://doi.org/10.5281/zenodo.25178034)
 
 A small desktop program that turns a pelvic CT scan (DICOM or NIfTI) into a
 print-ready 3D bone model (STL), and the scripts used to validate it on an
@@ -28,6 +28,9 @@ If you use this software, please cite the paper above and the archived
 version of the software:
 
 Akbaş F. bt-kemik-3d, version 4.0 [software]. Zenodo, 2026. https://doi.org/10.5281/zenodo.25178035
+
+The DOI above points to version 4.0, which was used in the paper. The badge at the top
+points to the latest version.
 
 ## What is in this repository
 
